@@ -1,0 +1,43 @@
+--- Plugins ---
+lspconfig
+telescope
+nvim-treesitter
+	nvim-treesitter-textobjects
+mason
+harpoon
+nvim-dap
+which-key
+glance
+trouble
+neo-tree
+alpha
+nvim-web-devicons
+lazy
+hlchunk
+lazydev
+
+- Later -
+otter
+lsp-progress
+
+--- Custom implementations ---
+config system
+ui 
+- statusline
+- statuscolumn
+- diagnostics
+- completion
+- search (and replace)
+
+--- Lsp ---
+diagnostics
+completion
+hover
+
+
+--- Misc ---
+keymaps
+
+--- Learn/use ---
+vim registers
+treesitter textobjects
