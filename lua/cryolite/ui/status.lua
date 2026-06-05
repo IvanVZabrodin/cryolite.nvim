@@ -16,8 +16,10 @@ end
 function M.confmerge(a, b)
 	-- local res = vim.tbl_deep_extend('force', a, b)
 	-- if b.update_events and a.update_events then vim.list_extend(res.update_events, a.update_events) end
+	local wc = (a.column or {}).wrapchar or (b.column or {}).wrapchar
 	a.update_events = vim.list_extend(a.update_events or {}, b.update_events or {})
 	a.column = merge_parts(a.column or {}, b.column or {})
+	a.column.wrapchar = wc
 	a.line = merge_parts(a.line or {}, b.line or {})
 	a.win = merge_parts(a.win or {}, b.win or {})
 	a.global = merge_parts(a.global or {}, b.global or {})
@@ -70,6 +72,7 @@ M.default_opts = {
 		bt_ignore = {},
 		ft_ignore = {},
 		always_inactive = {},
+		wrapchar = "│",
 	},
 	line = {
 		bt_ignore = {},
@@ -153,7 +156,7 @@ _G.status = {}
 
 function _G.status.column()
 	if vim.v.virtnum ~= 0 then
-		return ""
+		return "%#CryoStatusColumnRelative#" .. popts.column.wrapchar
 	end
 	return vim.v.relnum == 0 and ("%#CryoStatusColumnCurrent#" .. tostring(vim.v.lnum))
 		or ("%#CryoStatusColumnRelative#" .. tostring(vim.v.relnum))
@@ -302,6 +305,7 @@ function M.setup(opts)
 			bt_ignore = list.Set(opts.column.bt_ignore or {}),
 			ft_ignore = list.Set(opts.column.ft_ignore or {}),
 			always_inactive = list.Set(opts.column.always_inactive or {}),
+			wrapchar = opts.column.wrapchar or "",
 		},
 		line = {
 			bt_ignore = list.Set(opts.line.bt_ignore or {}),

@@ -65,6 +65,10 @@ return {
 				{ "ui.highlight", opts = { AlphaHeader = { fullname = true, def = true, link = "DiagnosticWarn" } } },
 			},
 		},
+		{
+			"OXY2DEV/markview.nvim",
+			dependencies = { "nvim-cmp" },
+		},
 	},
 
 	-- opts here
