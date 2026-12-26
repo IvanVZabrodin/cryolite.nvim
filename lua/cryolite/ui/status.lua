@@ -26,6 +26,15 @@ function M.confmerge(a, b)
 	return a
 end
 
+M.submodules = {
+	{ "lewis6991/gitsigns.nvim", events = { "BufReadPost", "BufNewFile" } },
+	{
+		"shellRaining/hlchunk.nvim",
+		events = { "BufReadPost", "BufNewFile" },
+		opts = { chunk = { enable = true } },
+	},
+}
+
 M.dependencies = {
 	{
 		"ui.highlight",
@@ -58,12 +67,6 @@ M.dependencies = {
 	{
 		"SmiteshP/nvim-navic",
 		opts = { highlight = true, lsp = { auto_attach = true } },
-	},
-	{ "lewis6991/gitsigns.nvim", events = { "BufReadPost", "BufNewFile" } },
-	{
-		"shellRaining/hlchunk.nvim",
-		events = { "BufReadPost", "BufNewFile" },
-		opts = { chunk = { enable = true } },
 	},
 }
 
@@ -333,17 +336,21 @@ function M.setup(opts)
 		{ options = { disabled_filetypes = { statusline = k }, ignore_focus = opts.line.always_inactive } }
 	)
 
+	-- local ltime = vim.uv.hrtime()
 	require("lualine").setup(lualineopts)
+	-- local etime = vim.uv.hrtime()
+	-- print(("lualine setup took %.2f ms"):format((etime - ltime) / 1e6))
 
 	vim.o.numberwidth = 7
 	vim.o.signcolumn = "yes"
 	vim.o.relativenumber = true
 	vim.o.foldmethod = "expr"
-	vim.o.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+	-- vim.o.foldexpr = vim.treesitter.foldexpr
 	vim.o.foldtext = ""
 	vim.o.foldlevel = 99
 	vim.o.foldnestmax = 4
 	vim.o.foldcolumn = "1"
+	vim.o.foldenable = true
 
 	local augr = vim.api.nvim_create_augroup("CryoUIStatus", { clear = false })
 

@@ -1,9 +1,30 @@
 vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
+vim.opt.shortmess:append("I")
+vim.opt.shell = "C:/msys64/usr/bin/bash.exe"
+vim.opt.shellcmdflag = "-c "
+vim.opt.shellxquote = ""
+vim.opt.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+vim.opt.foldmethod = "expr"
+vim.opt.foldenable = true
+vim.opt.foldlevel = 99
+vim.opt.foldlevelstart = 99
+vim.opt.rtp:append("~/code/nvimplugins/codewars")
+-- vim.opt.shellquote = ""
+
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "cpp",
+	callback = function()
+		vim.schedule(function()
+			vim.cmd("normal! zx")
+		end)
+	end,
+})
 
 return {
 	-- modules here
+	---@type Cryolite.Config.ModList
 	modules = {
 		["neotree"] = {
 			"nvim-neo-tree/neo-tree.nvim",
@@ -64,11 +85,18 @@ return {
 			dependencies = {
 				{ "ui.highlight", opts = { AlphaHeader = { fullname = true, def = true, link = "DiagnosticWarn" } } },
 			},
+			priority = 100,
 		},
 		{
 			"OXY2DEV/markview.nvim",
+			events = { { "ft", "markdown" } },
 			dependencies = { "nvim-cmp" },
 		},
+		-- {
+		-- 	"codewars",
+		-- 	cryo = false,
+		-- 	dependencies = { "plenary" },
+		-- },
 	},
 
 	-- opts here
@@ -93,6 +121,10 @@ return {
 			next_diagnostic = "]",
 			prev_diagnostic = "[",
 			hover = { fullmap = "m" },
+			run = {
+				overseer_run = "r",
+				overseer_open = " ",
+			},
 			glance = {
 				definition = "d",
 				implementation = "i",
@@ -105,10 +137,15 @@ return {
 			group = "Telescope",
 			symbols = { map = "s", def = "<CMD>Telescope lsp_document_symbols<CR>" },
 			buffers = { map = "b", def = "<CMD>Telescope buffers<CR>" },
+			file = { map = "f", def = "<CMD>Telescope find_files<CR>" },
+			grep = { map = "g", def = "<CMD>Telescope live_grep<CR>" },
 		},
 		neotree = { map = " n", def = "<CMD>Neotree<CR>" },
 		change = { map = "<C-c>", def = '"_ciw' },
 		wkhelp = { map = " ?", def = "<CMD>lua require('which-key').show()<CR>", mode = "nv" },
+		termesc = { map = "<Esc>", def = "<CMD>stopinsert<CR>", mode = "t" },
+		cwd = { map = " c", def = "<CMD>LspCwd<CR>" },
+		termtoggle = " t",
 	},
 	["ui.status"] = {
 		global = {

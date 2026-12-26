@@ -3,6 +3,13 @@
 ---@field branch string?
 ---@field [path] string
 
+---@alias Cryolite.Module.EventType
+---| "aucmd" An autocommand
+---| "cmd" A usercommand
+---| "onload" After the loading of another plugin
+---| "ft" On a certain filetype
+---@alias Cryolite.Module.Event string | { [1]: Cryolite.Module.EventType, [2]: string | table }
+
 ---@class Cryolite.Config.Module
 ---@field enabled boolean?
 ---@field path string?
@@ -15,7 +22,7 @@
 ---@field priority integer?
 ---@field forgive boolean?
 ---@field lazy boolean?
----@field events string[]?
+---@field events Cryolite.Module.Event[]?
 ---@field cryo boolean? Whether the module can be loaded as a cryolite module (or must be just a normal one)
 
 ---@alias Cryolite.Config.ModList table<string | number, Cryolite.Config.Module | string>
@@ -32,6 +39,6 @@
 ---@field setup Cryolite.Module.SetupFunc?
 ---@field submodules Cryolite.Config.ModList?
 ---@field default_opts table?
----@field events string[]?
+---@field events Cryolite.Module.Event[]?
 ---@field lazy boolean?
 ---@field [any] any
